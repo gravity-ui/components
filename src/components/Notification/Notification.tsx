@@ -44,7 +44,12 @@ export const Notification = React.memo(function Notification(props: Props) {
 
     const renderedTitle = title ? (
         <div className={b('title-wrapper')}>
-            <Text as="h3" className={b('title')} color="primary">
+            <Text
+                as="h3"
+                className={b('title')}
+                color="primary"
+                title={typeof title === 'string' ? title : undefined}
+            >
                 {title}
             </Text>
         </div>
