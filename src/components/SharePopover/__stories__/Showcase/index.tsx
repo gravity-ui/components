@@ -18,6 +18,7 @@ export function SharePopoverDemo() {
     const text = 'Content sharing is not supported in all share options';
     const shareOptions = [
         ShareOptions.Telegram,
+        ShareOptions.Telemost,
         ShareOptions.Facebook,
         ShareOptions.Twitter,
         ShareOptions.VK,

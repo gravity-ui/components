@@ -1,5 +1,6 @@
 export enum ShareOptions {
     Telegram = 'Telegram',
+    Telemost = 'Telemost',
     Facebook = 'Facebook',
     Twitter = 'Twitter',
     VK = 'VK',
