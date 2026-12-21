@@ -74,6 +74,10 @@ export class ShareListItem extends React.PureComponent<ShareListItemProps> {
         switch (type) {
             case ShareOptions.Telegram:
                 return this.getShareUrlWithParams('https://t.me/share/url', {url, text: title});
+            case ShareOptions.Telemost:
+                return this.getShareUrlWithParams('https://yandex.ru/chat#/forward', {
+                    text: title ? `${title}\n${url}` : url,
+                });
             case ShareOptions.Facebook:
                 return this.getShareUrlWithParams('https://facebook.com/sharer.php', {u: url});
             case ShareOptions.Twitter:
