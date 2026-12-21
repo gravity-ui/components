@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.25.0](https://github.com/gravity-ui/components/compare/v4.24.1...v4.25.0) (2026-12-21)
+
+
+### Features
+
+* **SharePopover:** backport Telemost sharing to v4 ([#426](https://github.com/gravity-ui/components/issues/426)) ([ff3de13](https://github.com/gravity-ui/components/commit/ff3de13b5a395646e07538ccc8d4db35ac9a5faf))
+
 ## [4.24.1](https://github.com/gravity-ui/components/compare/v4.24.0...v4.24.1) (2026-10-07)
 
 
