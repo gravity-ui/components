@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.25.1](https://github.com/gravity-ui/components/compare/v4.25.0...v4.25.1) (2026-12-21)
+
+
+### Bug Fixes
+
+* **SharePopover:** open Telemost when sharing links in v4 ([#432](https://github.com/gravity-ui/components/issues/432)) ([53f393a](https://github.com/gravity-ui/components/commit/53f393a910ed1f2f345c99df2512e9fb8761a269))
+
 ## [4.25.0](https://github.com/gravity-ui/components/compare/v4.24.1...v4.25.0) (2026-12-21)
 
 
