@@ -1,5 +1,18 @@
 # Changelog
 
+## [5.2.0](https://github.com/gravity-ui/components/compare/v5.1.0...v5.2.0) (2026-12-21)
+
+
+### Features
+
+* **SharePopover:** add Telemost as a sharing option ([#424](https://github.com/gravity-ui/components/issues/424)) ([5de6b92](https://github.com/gravity-ui/components/commit/5de6b92fc7988c1d075d4796734f7209c20e4355))
+
+
+### Bug Fixes
+
+* **Notification:** add native title to notification heading ([#422](https://github.com/gravity-ui/components/issues/422)) ([30e6e51](https://github.com/gravity-ui/components/commit/30e6e5176832c2c4b577a077988c8824c7f3f614))
+* **SharePopover:** open Telemost when sharing links ([#431](https://github.com/gravity-ui/components/issues/431)) ([b1f82b4](https://github.com/gravity-ui/components/commit/b1f82b421eff47658cea500ae28738d0ed8dc968))
+
 ## [5.1.0](https://github.com/gravity-ui/components/compare/v5.0.0...v5.1.0) (2026-11-27)
 
 
