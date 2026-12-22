@@ -31,6 +31,7 @@ export const useField = ({
 
     const isFocused = focus?.key === fieldKey && focus?.idx === idx;
     const focusOffset = focus?.offset;
+    const openSuggestionsRequest = isFocused && focus?.openSuggestions ? focus : undefined;
 
     const [inputElement, setInputElement] = React.useState<HTMLInputElement | null>(null);
     // When autoFocus is true, we want to focus the input but keep suggestions hidden initially
@@ -46,7 +47,11 @@ export const useField = ({
     const visibleValue = value || placeholder || '';
 
     React.useEffect(() => {
-        if (!hideSuggestions && isFocused && inputElement) {
+        if (isFocused && inputElement && (!hideSuggestions || openSuggestionsRequest)) {
+            if (openSuggestionsRequest) {
+                options.suggestionsInitialCall.setValue(true);
+                setHideSuggestions(false);
+            }
             inputElement.focus();
             onFocus(idx, fieldKey);
 
@@ -70,7 +75,7 @@ export const useField = ({
         // on every token update, which would cause this effect to run with a stale closure and
         // incorrectly reset selection/offset state.
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [fieldKey, focusOffset, idx, isFocused, inputElement]);
+    }, [fieldKey, focusOffset, idx, isFocused, inputElement, openSuggestionsRequest]);
 
     const classNames = React.useMemo(() => {
         const wrapper = b('field-wrapper', {

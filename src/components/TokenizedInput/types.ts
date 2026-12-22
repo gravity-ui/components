@@ -73,6 +73,8 @@ export type TokenFocus<T extends TokenValueBase> = {
     offset?: number;
     /** Skip focus boundary checks (useful for suggestions) */
     ignoreChecks?: boolean;
+    /** Open suggestions even if the field was previously dismissed. */
+    openSuggestions?: boolean;
 };
 
 export type TokenizedSuggestionContext<T extends TokenValueBase> = {

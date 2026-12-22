@@ -12,14 +12,21 @@ export function Wrapper({children}: React.PropsWithChildren<unknown>) {
     const wrapperInfo = useWrapper();
 
     const {isClearable, classNames, wrapperRef} = wrapperInfo.state;
-    const {onBlur, onKeyDown, onClear} = wrapperInfo.callbacks;
+    const {onBlur, onKeyDown, onMouseDown, onClick, onClear} = wrapperInfo.callbacks;
 
     // Narrows RefObject<T | null> back to RefObject<T>
     // for compatibility with @types/react@18 LegacyRef typing.
     const divRef = wrapperRef as React.RefObject<HTMLDivElement>;
 
     return (
-        <div className={classNames.wrapper} onBlur={onBlur} onKeyDown={onKeyDown} ref={divRef}>
+        <div
+            className={classNames.wrapper}
+            onBlur={onBlur}
+            onKeyDown={onKeyDown}
+            onMouseDown={onMouseDown}
+            onClick={onClick}
+            ref={divRef}
+        >
             {children}
             {isClearable && (
                 <button

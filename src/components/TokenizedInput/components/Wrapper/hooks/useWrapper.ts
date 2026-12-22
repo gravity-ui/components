@@ -31,6 +31,41 @@ export const useWrapper = () => {
         });
     }, [fields, onClearInput, onFocus, tokens.length]);
 
+    const isEmptyAreaPress = React.useCallback(
+        (event: React.MouseEvent<HTMLDivElement>) =>
+            isEditable &&
+            event.button === 0 &&
+            (event.target === event.currentTarget ||
+                (event.target instanceof Element &&
+                    event.target.classList.contains(b('token-list')))),
+        [isEditable],
+    );
+
+    const handleMouseDown = React.useCallback(
+        (event: React.MouseEvent<HTMLDivElement>) => {
+            if (isEmptyAreaPress(event)) {
+                // Keep the focus inside TokenizedInput until the click moves it.
+                event.preventDefault();
+            }
+        },
+        [isEmptyAreaPress],
+    );
+
+    const handleClick = React.useCallback(
+        (event: React.MouseEvent<HTMLDivElement>) => {
+            if (isEmptyAreaPress(event) && fields[0]) {
+                const newTokenIdx = tokens.filter((t) => t.kind !== 'new').length;
+                onFocus({
+                    idx: newTokenIdx,
+                    key: fields[0].key,
+                    offset: -1,
+                    openSuggestions: true,
+                });
+            }
+        },
+        [fields, isEmptyAreaPress, onFocus, tokens],
+    );
+
     const classNames = React.useMemo(
         () => ({
             wrapper: b(
@@ -53,9 +88,21 @@ export const useWrapper = () => {
             callbacks: {
                 onBlur: handleBlur,
                 onKeyDown: handleKeyDown,
+                onMouseDown: handleMouseDown,
+                onClick: handleClick,
                 onClear: handleClear,
             },
         }),
-        [classNames, handleBlur, handleClear, handleKeyDown, isClearable, isEditable, wrapperRef],
+        [
+            classNames,
+            handleBlur,
+            handleClear,
+            handleClick,
+            handleKeyDown,
+            handleMouseDown,
+            isClearable,
+            isEditable,
+            wrapperRef,
+        ],
     );
 };
