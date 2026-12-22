@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.25.2](https://github.com/gravity-ui/components/compare/v4.25.1...v4.25.2) (2026-12-22)
+
+
+### Bug Fixes
+
+* **TokenizedInput:** open suggestions from wrapped empty space ([#423](https://github.com/gravity-ui/components/issues/423)) ([a8fd305](https://github.com/gravity-ui/components/commit/a8fd3057cd5f3f78f771b442fc8f183b7cdc8f42))
+
 ## [4.25.1](https://github.com/gravity-ui/components/compare/v4.25.0...v4.25.1) (2026-12-21)
 
 
