@@ -88,6 +88,25 @@ describe('useField', () => {
         expect(result.current.state.visibleValue).toBe('value');
     });
 
+    it('should forward native input props without renderValue', () => {
+        const {result} = renderHook(
+            () =>
+                useField({
+                    idx: 0,
+                    fieldKey: 'key',
+                    value: 'value',
+                    onFocus: mockOnFocus,
+                    onChange: mockOnChange,
+                    renderValue: ({value}) => value,
+                    name: 'token',
+                }),
+            {wrapper},
+        );
+
+        expect(result.current.inputProps.name).toBe('token');
+        expect(result.current.inputProps).not.toHaveProperty('renderValue');
+    });
+
     it('should handle onChange', () => {
         const {result} = renderHook(
             () =>
