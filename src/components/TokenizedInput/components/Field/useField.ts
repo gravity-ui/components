@@ -21,6 +21,7 @@ export const useField = ({
     hidden,
     error,
     autoFocus,
+    renderValue: _renderValue,
     ...inputProps
 }: UseFieldOptions) => {
     const focusInfo = useFocusContext();

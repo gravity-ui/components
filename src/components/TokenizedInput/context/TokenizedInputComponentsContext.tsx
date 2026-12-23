@@ -9,12 +9,23 @@ import {
 } from '../components';
 import type {TokenizedInputComposition} from '../types';
 
+// Components import this context, so read their exports only after module initialization.
 const TokenizedInputComponentsContext = React.createContext<TokenizedInputComposition>({
-    Wrapper: WrapperComponent,
-    TokenList: TokenListComponent,
-    Token: TokenComponent,
-    Field: FieldComponent,
-    Suggestions: SuggestionsComponent,
+    get Wrapper() {
+        return WrapperComponent;
+    },
+    get TokenList() {
+        return TokenListComponent;
+    },
+    get Token() {
+        return TokenComponent;
+    },
+    get Field() {
+        return FieldComponent;
+    },
+    get Suggestions() {
+        return SuggestionsComponent;
+    },
 });
 
 export function TokenizedInputComponentContextProvider({
